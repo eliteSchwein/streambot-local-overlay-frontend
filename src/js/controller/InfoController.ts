@@ -9,6 +9,20 @@ export default class InfoController extends BaseController {
             switch (element.dataset.info) {
                 case 'game':
                     element.innerHTML = data.game_name
+                    break
+                case 'cover': {
+                    // Category library cover (box art), shipped with every game update.
+                    const cover = String(data.media?.cover ?? '').trim()
+                    element.classList.toggle('info-empty', !cover)
+
+                    if (element instanceof HTMLImageElement) {
+                        if (cover) element.src = cover
+                        else element.removeAttribute('src')
+                    } else {
+                        element.style.backgroundImage = cover ? `url("${cover}")` : ''
+                    }
+                    break
+                }
             }
         })
     }
