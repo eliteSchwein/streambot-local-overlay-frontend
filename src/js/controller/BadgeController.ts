@@ -21,15 +21,11 @@ export default class BadgeController extends BaseController {
     //protected particle: ParticleHelper
 
     async postConnect() {
-        this.websocket.send('get_ads', {})
-
         //this.particle = new ParticleHelper()
         //await this.particle.loadParticle(this.element)
     }
 
     loadBadgeContent() {
-        this.websocket.send('get_ads', {})
-
         if(this.logoTarget.tagName === "IMG") {
             this.logoTarget.src = "/compressed/logo.webp"
         } else {
